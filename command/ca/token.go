@@ -21,6 +21,7 @@ import (
 	"github.com/smallstep/cli/jose"
 	"github.com/smallstep/cli/ui"
 	"github.com/smallstep/cli/utils"
+	"github.com/smallstep/cli/utils/cautils"
 	"github.com/urfave/cli"
 )
 
@@ -412,7 +413,7 @@ func newTokenFlow(ctx *cli.Context, typ int, subject string, sans []string, caUR
 	}
 
 	// Generate token
-	tokenGen := newTokenGenerator(kid, issuer, audience, root, notBefore, notAfter, jwk)
+	tokenGen := cautils.NewTokenGenerator(kid, issuer, audience, root, notBefore, notAfter, jwk)
 	switch typ {
 	case signType:
 		return tokenGen.SignToken(subject, sans)
@@ -439,7 +440,7 @@ func offlineTokenFlow(ctx *cli.Context, typ int, subject string, sans []string, 
 
 	// Using the offline CA
 	if utils.FileExists(caConfig) {
-		offlineCA, err := newOfflineCA(caConfig)
+		offlineCA, err := cautils.NewOfflineCA(caConfig)
 		if err != nil {
 			return "", err
 		}
@@ -495,7 +496,7 @@ func offlineTokenFlow(ctx *cli.Context, typ int, subject string, sans []string, 
 	}
 
 	// Generate token
-	tokenGen := newTokenGenerator(kid, issuer, audience, root, notBefore, notAfter, jwk)
+	tokenGen := cautils.NewTokenGenerator(kid, issuer, audience, root, notBefore, notAfter, jwk)
 	switch typ {
 	case signType:
 		return tokenGen.SignToken(subject, sans)
