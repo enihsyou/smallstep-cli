@@ -18,7 +18,7 @@ var provisionerFilterFlag = cli.StringFlag{
 	Usage: `The provisioner <name>`,
 }
 
-// Command returns the dns policy subcommand.
+// DNSCommand returns the dns policy subcommand.
 func DNSCommand(ctx context.Context) cli.Command {
 	return cli.Command{
 		Name:  "dns",
